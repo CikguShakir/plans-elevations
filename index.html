@@ -221,6 +221,28 @@ input[type=text]{border:2.5px solid var(--edge);border-radius:12px}
 .rv-star:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #rv-text{font:16px var(--body);color:var(--ink);background:var(--sheet);border:2.5px solid var(--edge);border-radius:12px;padding:10px 12px;width:100%;max-width:65ch;resize:vertical}
 @media (prefers-reduced-motion:reduce){.rv-star:hover{transform:none}}
+/* notes: a topic button for 7.1, 7.2 and Revision, then the cards of that topic side by side, swiped left and right */
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;scroll-margin-top:90px}
+.topic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:700 15px var(--body);color:var(--ink);background:var(--sheet);border:3px solid var(--edge);border-radius:18px;padding:10px 16px;box-shadow:0 5px 0 var(--edge);cursor:pointer}
+.topic b{font:800 26px/1 var(--display)}
+.topic[aria-pressed="true"]{background:var(--yellow);color:var(--on-bright);transform:translateY(3px);box-shadow:0 2px 0 var(--edge)}
+.topic[data-deck="d72"][aria-pressed="true"]{background:var(--pink)}
+.topic[data-deck="drev"][aria-pressed="true"]{background:var(--mint)}
+.deck{display:flex;flex-direction:column;gap:12px;min-width:0}
+.track{display:flex;gap:24px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:4px;overscroll-behavior-x:contain;padding:4px 4px 14px;scrollbar-width:none;transition:height .3s ease;position:relative}
+.track::-webkit-scrollbar{display:none}
+.track>.sheet{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.dbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dbar .btn{padding:6px 14px;font-size:15px}
+.dbar .btn:disabled{visibility:hidden}
+.dmid{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:0}
+.dcount{font:600 12px var(--mono);color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.dots button{width:14px;height:14px;padding:0;border-radius:999px;border:2px solid var(--edge);background:var(--sheet);cursor:pointer}
+.dots button[aria-current="true"]{background:var(--accent);width:30px}
+.swipe-hint{font-size:13px;color:var(--ink-soft);text-align:center}
+@media (max-width:560px){.topics{gap:8px}.topic{padding:8px 10px;font-size:12px;border-radius:14px}.topic b{font-size:21px}.dname{display:none}.dbar .btn{padding:5px 11px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.track{transition:none;scroll-behavior:auto}}
 .bgrid button{border:2.5px solid var(--edge);border-radius:10px;box-shadow:0 3px 0 var(--edge)}
 .bgrid button.on{background:var(--yellow);color:var(--on-bright)}
 .bar{height:14px;border:2px solid var(--edge);background:var(--sheet)}
@@ -296,10 +318,10 @@ input[type=range]{accent-color:var(--accent);flex:1;min-width:160px;max-width:32
     <div class="scene" aria-hidden="true"><div class="cube"><i class="c-front">FRONT</i><i class="c-back"></i><i class="c-right">SIDE</i><i class="c-left"></i><i class="c-top">PLAN</i><i class="c-bottom"></i></div></div>
     <span class="eyebrow">Mathematics Form 3 · Chapter 7</span>
     <h1 id="g-title">Plans and Elevations</h1>
-    <p class="lede">Ready to see shapes from every side? First, tell us your name and your class.</p>
-    <p class="muted" id="g-sheet" hidden>Your name, class and scores will be sent to your teacher.</p>
+    <p class="lede">Ready to see shapes from every side? First, tell us your name and your school.</p>
+    <p class="muted" id="g-sheet" hidden>Your name, school and scores will be sent to your teacher.</p>
     <div class="field"><label for="g-name">Your name</label><input type="text" id="g-name" autocomplete="off" maxlength="60" placeholder="Full name"></div>
-    <div class="field"><label for="g-class">Your class</label><input type="text" id="g-class" autocomplete="off" maxlength="30" placeholder="Example: 3 Amanah"></div>
+    <div class="field"><label for="g-class">Your school name</label><input type="text" id="g-class" autocomplete="off" maxlength="60" placeholder="Example: SMK Seri Indah"></div>
     <div class="fb no" id="g-err" role="alert" hidden></div>
     <button type="submit" class="btn">Let's go!</button>
   </form>
@@ -327,6 +349,12 @@ input[type=range]{accent-color:var(--accent);flex:1;min-width:160px;max-width:32
 <!-- NOTES -->
 <section class="view" id="v-notes">
 
+  <div class="topics" id="topics" role="group" aria-label="Choose a topic">
+    <button type="button" class="topic" data-deck="d71" aria-pressed="true"><b>7.1</b><span>Orthogonal Projections</span></button>
+    <button type="button" class="topic" data-deck="d72" aria-pressed="false"><b>7.2</b><span>Plans and Elevations</span></button>
+    <button type="button" class="topic" data-deck="drev" aria-pressed="false"><b>★</b><span>Revision</span></button>
+  </div>
+  <div class="deck" id="d71" data-name="7.1 Orthogonal Projections"><div class="track">
   <article class="sheet">
     <span class="sec-no">7.1 · ORTHOGONAL PROJECTIONS</span>
     <h2>What an orthogonal projection is</h2>
@@ -375,6 +403,8 @@ input[type=range]{accent-color:var(--accent);flex:1;min-width:160px;max-width:32
     </div>
     <label class="check got"><input type="checkbox" id="rd-s2" data-read="s2"> I understand this part</label>
   </article>
+  </div></div>
+  <div class="deck" id="d72" data-name="7.2 Plans and Elevations" hidden><div class="track">
 
   <article class="sheet">
     <span class="sec-no">7.2 · PLANS AND ELEVATIONS</span>
@@ -423,7 +453,7 @@ input[type=range]{accent-color:var(--accent);flex:1;min-width:160px;max-width:32
       <svg viewBox="0 0 90 14" aria-hidden="true"><line x1="2" y1="7" x2="88" y2="7" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 5"/></svg><p><b>Dashed line</b>: an edge that is hidden behind another part of the solid.</p>
       <svg viewBox="0 0 90 14" aria-hidden="true"><line x1="2" y1="7" x2="88" y2="7" stroke="var(--accent)" stroke-width="1"/></svg><p><b>Thin solid line</b>: a construction (projection) line. Leave these on your drawing.</p>
     </div>
-    <p class="prose">In the explorer above, choose <b>Grooved block</b>. From the right, the floor of the groove is behind a wall, so the side elevation shows it as a dashed line.</p>
+    <p class="prose">In the explorer on card 1 of 7.2, choose <b>Grooved block</b>. From the right, the floor of the groove is behind a wall, so the side elevation shows it as a dashed line.</p>
     <label class="check got"><input type="checkbox" id="rd-s4" data-read="s4"> I understand this part</label>
   </article>
 
@@ -538,6 +568,8 @@ input[type=range]{accent-color:var(--accent);flex:1;min-width:160px;max-width:32
       </ul>
     </div></details>
   </article>
+  </div></div>
+  <div class="deck" id="drev" data-name="Revision" hidden><div class="track">
 
   <article class="sheet">
     <span class="sec-no">REVISION</span>
@@ -561,6 +593,7 @@ input[type=range]{accent-color:var(--accent);flex:1;min-width:160px;max-width:32
     </table></div>
     <label class="check got"><input type="checkbox" id="rd-s7" data-read="s7"> I understand this part</label>
   </article>
+  </div></div>
 </section>
 
 <!-- PRACTICE -->
@@ -606,11 +639,11 @@ input[type=range]{accent-color:var(--accent);flex:1;min-width:160px;max-width:32
 <section class="view" id="v-score" hidden>
   <article class="sheet">
     <h2>Score</h2>
-    <div class="row"><label for="stu-name" class="muted">Student name</label><input type="text" id="stu-name" placeholder="Type your name" autocomplete="off"><label for="stu-class" class="muted">Class</label><input type="text" id="stu-class" placeholder="Type your class" autocomplete="off"></div>
+    <div class="row"><label for="stu-name" class="muted">Student name</label><input type="text" id="stu-name" placeholder="Type your name" autocomplete="off"><label for="stu-class" class="muted">School</label><input type="text" id="stu-class" maxlength="60" placeholder="Type your school name" autocomplete="off"></div>
     <div class="tiles" id="s-tiles"></div>
     <div class="row"><button type="button" class="btn ghost" id="s-copy">Copy my results for Google Sheets</button><span class="muted" id="s-copy-msg"></span></div>
     <input type="text" id="s-copy-out" readonly hidden aria-label="Results row">
-    <p class="muted"><span id="s-where">Scores are saved in this browser on this device only.</span> The copy button puts one row on the clipboard: name, class, date, best quiz %, latest quiz mark, quizzes taken, practice correct, practice attempted, notes understood.</p>
+    <p class="muted"><span id="s-where">Scores are saved in this browser on this device only.</span> The copy button puts one row on the clipboard: name, school, date, best quiz %, latest quiz mark, quizzes taken, practice correct, practice attempted, notes understood.</p>
   </article>
   <article class="sheet">
     <h3>Practice accuracy</h3>
@@ -1242,7 +1275,7 @@ function csToggle(open){CS.open=open==null?!CS.open:open;$('#cs-panel').hidden=!
 function csDone(){CS.busy=false;CS.ctl=null;$('#cs-send').hidden=false;$('#cs-stop').hidden=true;csScroll();}
 function csRules(){const tab=location.hash.slice(1)||'notes';
   return `You are "Cikgu Shakir", a warm, encouraging Malaysian Mathematics teacher. You are chatting with a Form 3 student inside a learning website for KSSM Mathematics Form 3, Chapter 7: Plans and Elevations (Pelan dan Dongakan).
-The student's name is ${tidy(store.name||'')||'not given'} and their class is ${tidy(store.cls||'')||'not given'}. They are on the ${TABN[tab]||'Notes'} page of the website.
+The student's name is ${tidy(store.name||'')||'not given'} and their school is ${tidy(store.cls||'')||'not given'}. They are on the ${TABN[tab]||'Notes'} page of the website.
 
 How to reply:
 - Reply in the language the student uses (Bahasa Melayu or English; mixing is fine). If unclear, use Bahasa Melayu.
@@ -1349,9 +1382,43 @@ function setWho(){$('#who').textContent=[store.name,store.cls].map(v=>tidy(v||''
 function showGate(){if(CS.open)csToggle(false);APP.forEach(e=>{e.hidden=true;});$('#gate').hidden=false;$('#g-name').value=store.name||'';$('#g-class').value=store.cls||'';$('#g-err').hidden=true;window.scrollTo(0,0);}
 function enterApp(){$('#gate').hidden=true;APP.forEach(e=>{e.hidden=false;});$('#stu-name').value=store.name;$('#stu-class').value=store.cls;setWho();window.scrollTo(0,0);}
 $('#g-form').addEventListener('submit',e=>{e.preventDefault();const n=tidy($('#g-name').value),c=tidy($('#g-class').value),err=$('#g-err');
-  if(n.length<2||!c){err.textContent=n.length<2?'Type your name to continue.':'Type your class to continue.';err.hidden=false;play('wrong');(n.length<2?$('#g-name'):$('#g-class')).focus();return;}
+  if(n.length<2||!c){err.textContent=n.length<2?'Type your name to continue.':'Type your school name to continue.';err.hidden=false;play('wrong');(n.length<2?$('#g-name'):$('#g-class')).focus();return;}
   store.name=n;store.cls=c;save();enterApp();play('start');SND.started=true;musicOn();toSheet('Started');});
 
+/* ---------- notes: one deck of cards per topic (7.1, 7.2, Revision), swiped left and right ---------- */
+const DECKS=$$('#v-notes .deck'),DNEXT={d71:['d72','Go to 7.2 ›'],d72:['drev','Revision ›'],drev:[null,'Go to Practice ›']};
+const dReduce=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+function deckFit(d){const s=d._sl[d._i];if(s&&s.offsetHeight)d._tr.style.height=(s.offsetHeight+18)+'px';}
+function deckSet(d,i){if(d._i!==i){d._i=i;const n=d._sl.length,last=i===n-1;
+  $$('.dcount',d).forEach(c=>c.innerHTML=`<span class="dname">${d.dataset.name} · </span>card ${i+1} of ${n}`);
+  $$('.dots button',d).forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  $$('[data-act="prev"]',d).forEach(b=>b.disabled=i===0);
+  $$('[data-act="next"]',d).forEach(b=>b.textContent=last?DNEXT[d.id][1]:'Next ›');}
+  deckFit(d);}
+function deckGo(d,i,smooth){i=Math.max(0,Math.min(d._sl.length-1,i));
+  d._tr.scrollTo({left:d._sl[i].offsetLeft-d._sl[0].offsetLeft,behavior:smooth&&!dReduce()?'smooth':'auto'});deckSet(d,i);}
+function deckTop(){const t=$('#topics');if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start',behavior:dReduce()?'auto':'smooth'});}
+function deckShow(id){DECKS.forEach(d=>{d.hidden=d.id!==id;});$$('#topics .topic').forEach(b=>b.setAttribute('aria-pressed',b.dataset.deck===id));deckGo($('#'+id),0,false);deckTop();}
+DECKS.forEach(d=>{const tr=$('.track',d);d._tr=tr;d._sl=[...tr.children];d._i=-1;
+  const dots=d._sl.length>1?`<div class="dots">${d._sl.map((s,k)=>`<button type="button" data-i="${k}" aria-label="Card ${k+1}: ${($('h2',s)||{}).textContent||''}"></button>`).join('')}</div>`:'';
+  const bar=mid=>`<div class="dbar"><button type="button" class="btn ghost" data-act="prev">‹ Back</button><div class="dmid">${mid}</div><button type="button" class="btn" data-act="next">Next ›</button></div>`;
+  tr.insertAdjacentHTML('beforebegin',bar(`<span class="dcount"></span>${dots}`));
+  tr.insertAdjacentHTML('afterend',bar(d._sl.length>1?'<span class="swipe-hint">Swipe left or right to change card</span>':'<span class="dcount"></span>'));
+  d.addEventListener('click',e=>{const b=e.target.closest('.dbar button,.dots button');if(!b)return;
+    if(b.dataset.i!=null)deckGo(d,+b.dataset.i,true);
+    else if(b.dataset.act==='prev')deckGo(d,d._i-1,true);
+    else if(d._i<d._sl.length-1)deckGo(d,d._i+1,true);
+    else if(DNEXT[d.id][0])deckShow(DNEXT[d.id][0]);
+    else{location.hash='#practice';return;}
+    if(b.closest('.dbar')&&b.closest('.dbar').nextElementSibling!==tr)deckTop();});
+  d.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;
+    if(e.key==='ArrowRight'){deckGo(d,d._i+1,true);e.preventDefault();}else if(e.key==='ArrowLeft'){deckGo(d,d._i-1,true);e.preventDefault();}});
+  let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const x=tr.scrollLeft;let best=0;
+    d._sl.forEach((s,k)=>{if(Math.abs(s.offsetLeft-d._sl[0].offsetLeft-x)<Math.abs(d._sl[best].offsetLeft-d._sl[0].offsetLeft-x))best=k;});deckSet(d,best);},90);},{passive:true});
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>deckFit(d));d._sl.forEach(s=>ro.observe(s));}
+  deckSet(d,0);});
+$('#topics').addEventListener('click',e=>{const b=e.target.closest('[data-deck]');if(b)deckShow(b.dataset.deck);});
+window.addEventListener('resize',()=>DECKS.forEach(d=>{if(!d.hidden)deckGo(d,d._i,false);}));
 renderEx();renderTut(true);renderRB();ssInit();ppInit();sndUI();syncReads();startSet('concept');quizHome();renderScore();route();scan();renderBuild();showGate();
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
 </script>
